@@ -1,0 +1,84 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
+ */
+package pkg25550713_exam1;
+
+import java.util.Scanner;
+
+/**
+ *
+ * 
+ */
+public class Main {
+
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String[] args) {
+        // TODO code application logic here
+       
+
+
+        Scanner sc = new Scanner(System.in);
+
+        String usuario = "vianney";
+        int pinCorrecto = 1234;
+        double saldo = 500.0;
+
+        System.out.println("=== Bienvenida/o al Cajero Automático ===");
+        System.out.print("Ingrese PIN: ");
+        int pin = sc.nextInt();
+
+        if (pin != pinCorrecto) {
+            System.out.println("Acceso denegado.");
+        } else {
+            int opcion;
+            do {
+                System.out.println("\n--- MENÚ ---");
+                System.out.println("1. Consultar saldo");
+                System.out.println("2. Retirar dinero");
+                System.out.println("3. Depositar dinero");
+                System.out.println("0. Salir");
+                System.out.print("Elija una opción: ");
+                opcion = sc.nextInt();
+
+                switch (opcion) {
+                    case 1:
+                        System.out.println("Saldo actual: $" + saldo);
+                        break;
+                    case 2:
+                        System.out.print("Ingrese el monto a retirar: ");
+                        double retiro = sc.nextDouble();
+                        if (retiro > 0 && retiro <= saldo) {
+                            saldo -= retiro;
+                            System.out.println("Retiro exitoso. Nuevo saldo: $" + saldo);
+                        } else {
+                            System.out.println("Error: monto inválido o saldo insuficiente.");
+                        }
+                        break;
+                    case 3:
+                        System.out.print("Ingrese el monto a depositar: ");
+                        double deposito = sc.nextDouble();
+                        if (deposito > 0) {
+                            saldo += deposito;
+                            System.out.println("Depósito exitoso. Nuevo saldo: $" + saldo);
+                        } else {
+                            System.out.println("Error: el depósito no puede ser negativo o cero.");
+                        }
+                        break;
+                    case 0:
+                        System.out.println("Gracias por usar el cajero, " + usuario + ". Saldo final: $" + saldo);
+                        break;
+                    default:
+                        System.out.println("Opción inválida.");
+                }
+
+            } while (opcion != 0);
+        }
+
+        sc.close();
+    }
+}
+    
+    
